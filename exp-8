@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>MedCare Hospital</title>
+<style>
+body{font-family:Arial;background:#edf7f7;margin:0;color:#263c42}
+header{background:#087f83;color:white;text-align:center;padding:25px}
+nav{text-align:center;background:white;padding:15px}
+nav a{margin:15px;color:#087f83;text-decoration:none}
+.container{max-width:950px;margin:25px auto;padding:15px}
+.card{background:white;padding:20px;margin:15px 0;border-radius:10px}
+input,select,button{padding:10px;margin:8px;border:1px solid #ccc;border-radius:5px}
+button{background:#087f83;color:white;cursor:pointer}
+table{width:100%;border-collapse:collapse}
+td,th{padding:12px;border-bottom:1px solid #ddd;text-align:left}
+</style>
+</head>
+<body>
+<header>
+<h1>MedCare Hospital</h1>
+<p>Your Health, Our Priority</p>
+</header>
+<nav>
+<a href="#home">Home</a><a href="#doctors">Doctors</a>
+<a href="#booking">Book Appointment</a><a href="#history">My Appointments</a>
+</nav>
+<div class="container" id="home">
+<div class="card">
+<h2>Welcome to MedCare Hospital</h2>
+<p>Find experienced doctors and book your appointments online.</p>
+</div>
+<div class="card" id="doctors">
+<h2>Our Doctors</h2>
+<table>
+<tr><th>Doctor</th><th>Specialty</th><th>Availability</th></tr>
+<tr><td>Dr. Ananya</td><td>Cardiology</td><td>Available</td></tr>
+<tr><td>Dr. Rahul</td><td>Dermatology</td><td>Available</td></tr>
+<tr><td>Dr. Meera</td><td>Pediatrics</td><td>Available</td></tr>
+<tr><td>Dr. Karthik</td><td>Orthopedics</td><td>Available</td></tr>
+</table>
+</div>
+<div class="card" id="booking">
+<h2>Patient Appointment Form</h2>
+<form onsubmit="bookAppointment(event)">
+<input id="name" placeholder="Patient Name" required><br>
+<input type="number" id="age" placeholder="Patient Age" min="1" required><br>
+<input type="tel" id="phone" placeholder="Phone Number" required><br>
+<select id="doctor">
+<option>Dr. Ananya - Cardiology</option>
+<option>Dr. Rahul - Dermatology</option>
+<option>Dr. Meera - Pediatrics</option>
+<option>Dr. Karthik - Orthopedics</option>
+</select><br>
+<label>Appointment Date</label>
+<input type="date" id="date" required><br>
+<label>Appointment Time</label>
+<input type="time" id="time" required><br>
+<textarea id="problem" placeholder="Describe your health concern" rows="3"></textarea><br>
+<button type="submit">Submit Appointment</button>
+</form>
+</div>
+<div class="card" id="history">
+<h2>Appointment History</h2>
+<table>
+<thead><tr><th>Patient</th><th>Doctor</th><th>Date</th><th>Time</th><th>Status</th></tr></thead>
+<tbody id="appointmentList"></tbody>
+</table>
+</div>
+</div>
+<script>
+function bookAppointment(e){
+e.preventDefault();
+let name=document.getElementById("name").value;
+let doctor=document.getElementById("doctor").value;
+let date=document.getElementById("date").value;
+let time=document.getElementById("time").value;
+let row=document.createElement("tr");
+row.innerHTML=`<td>${name}</td><td>${doctor}</td><td>${date}</td><td>${time}</td><td>Submitted</td>`;
+document.getElementById("appointmentList").appendChild(row);
+alert("Appointment request submitted successfully!");
+e.target.reset();
+}
+</script>
+</body>
+</html>
