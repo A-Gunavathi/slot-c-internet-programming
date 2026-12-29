@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Online Cake Ordering</title>
+<style>
+body{font-family:Arial;background:#fff5f5;margin:0;color:#49333a}
+header{background:#9c4565;color:white;text-align:center;padding:25px}
+nav{text-align:center;background:white;padding:15px}
+nav a{margin:15px;color:#9c4565;text-decoration:none}
+.container{max-width:950px;margin:25px auto;padding:15px}
+.card{background:white;padding:20px;margin:15px 0;border-radius:10px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px}
+.item{background:#fff0f4;padding:15px;text-align:center;border-radius:10px}
+input,select,button{padding:10px;margin:8px;border:1px solid #ccc;border-radius:5px}
+button{background:#9c4565;color:white;cursor:pointer}
+table{width:100%;border-collapse:collapse}
+td,th{padding:12px;border-bottom:1px solid #ddd;text-align:left}
+</style>
+</head>
+<body>
+<header>
+<h1>Sweet Treats Cake Shop</h1>
+<p>Delicious cakes for every celebration</p>
+</header>
+<nav>
+<a href="#home">Home</a><a href="#cakes">Cakes</a>
+<a href="#order">Order Cake</a><a href="#orders">My Orders</a>
+</nav>
+<div class="container" id="home">
+<div class="card">
+<h2>Welcome to Sweet Treats</h2>
+<p>Choose your favourite cake and customize your order.</p>
+</div>
+<div class="card" id="cakes">
+<h2>Our Cake Collection</h2>
+<div class="products">
+<div class="item"><h3>Chocolate Truffle</h3><p>₹650</p><button onclick="choose('Chocolate Truffle')">Select</button></div>
+<div class="item"><h3>Red Velvet</h3><p>₹750</p><button onclick="choose('Red Velvet')">Select</button></div>
+<div class="item"><h3>Black Forest</h3><p>₹550</p><button onclick="choose('Black Forest')">Select</button></div>
+<div class="item"><h3>Vanilla Cake</h3><p>₹500</p><button onclick="choose('Vanilla Cake')">Select</button></div>
+</div>
+</div>
+<div class="card" id="order">
+<h2>Place Your Order</h2>
+<form onsubmit="placeOrder(event)">
+<input id="name" placeholder="Customer Name" required><br>
+<input type="email" id="email" placeholder="Email Address" required><br>
+<select id="cake">
+<option>Chocolate Truffle</option><option>Red Velvet</option>
+<option>Black Forest</option><option>Vanilla Cake</option>
+</select><br>
+<select id="size"><option>Half Kg</option><option>One Kg</option><option>Two Kg</option></select><br>
+<input id="message" placeholder="Cake Message (Optional)"><br>
+<input id="address" placeholder="Delivery Address" required><br>
+<input type="date" id="date" required><br>
+<button type="submit">Place Order</button>
+</form>
+</div>
+<div class="card" id="orders">
+<h2>My Orders</h2>
+<table><thead><tr><th>Customer</th><th>Cake</th><th>Size</th><th>Delivery Date</th><th>Status</th></tr></thead>
+<tbody id="orderList"></tbody></table>
+</div>
+</div>
+<script>
+function choose(name){document.getElementById("cake").value=name;document.getElementById("order").scrollIntoView({behavior:"smooth"});}
+function placeOrder(e){
+e.preventDefault();
+let name=document.getElementById("name").value;
+let cake=document.getElementById("cake").value;
+let size=document.getElementById("size").value;
+let date=document.getElementById("date").value;
+let row=document.createElement("tr");
+row.innerHTML=`<td>${name}</td><td>${cake}</td><td>${size}</td><td>${date}</td><td>Order Placed</td>`;
+document.getElementById("orderList").appendChild(row);
+alert("Your cake order has been placed!");
+e.target.reset();
+}
+</script>
+</body>
+</html>
