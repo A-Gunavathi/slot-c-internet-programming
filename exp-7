@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Beauty Parlour Appointment</title>
+<style>
+body{font-family:Arial;background:#fff2f8;margin:0;color:#44313d}
+header{background:#963e72;color:white;text-align:center;padding:25px}
+nav{text-align:center;background:white;padding:15px}
+nav a{margin:15px;color:#963e72;text-decoration:none}
+.container{max-width:950px;margin:25px auto;padding:15px}
+.card{background:white;padding:20px;margin:15px 0;border-radius:10px}
+input,select,button{padding:10px;margin:8px;border:1px solid #ccc;border-radius:5px}
+button{background:#963e72;color:white;cursor:pointer}
+table{width:100%;border-collapse:collapse}
+td,th{padding:12px;border-bottom:1px solid #ddd;text-align:left}
+</style>
+</head>
+<body>
+<header>
+<h1>Glamour Beauty Parlour</h1>
+<p>Beauty, care and confidence</p>
+</header>
+<nav>
+<a href="#home">Home</a><a href="#services">Services</a>
+<a href="#appointment">Appointment</a><a href="#history">My Appointments</a>
+</nav>
+<div class="container" id="home">
+<div class="card">
+<h2>Welcome to Glamour</h2>
+<p>Choose your preferred beauty service and book an appointment.</p>
+</div>
+<div class="card" id="services">
+<h2>Our Services</h2>
+<table>
+<tr><th>Service</th><th>Price</th></tr>
+<tr><td>Hair Cut</td><td>₹300</td></tr>
+<tr><td>Facial</td><td>₹800</td></tr>
+<tr><td>Hair Spa</td><td>₹600</td></tr>
+<tr><td>Manicure</td><td>₹400</td></tr>
+<tr><td>Bridal Makeup</td><td>₹5000</td></tr>
+</table>
+</div>
+<div class="card" id="appointment">
+<h2>Book an Appointment</h2>
+<form onsubmit="bookAppointment(event)">
+<input id="name" placeholder="Customer Name" required><br>
+<input type="tel" id="phone" placeholder="Phone Number" required><br>
+<label>Select Service</label>
+<select id="service">
+<option>Hair Cut</option><option>Facial</option>
+<option>Hair Spa</option><option>Manicure</option><option>Bridal Makeup</option>
+</select><br>
+<label>Select Stylist</label>
+<select id="stylist"><option>Priya</option><option>Divya</option><option>Anu</option></select><br>
+<label>Appointment Date</label><input type="date" id="date" required><br>
+<label>Appointment Time</label><input type="time" id="time" required><br>
+<button type="submit">Book Appointment</button>
+</form>
+</div>
+<div class="card" id="history">
+<h2>Appointment History</h2>
+<table><thead><tr><th>Name</th><th>Service</th><th>Stylist</th><th>Date</th><th>Time</th><th>Action</th></tr></thead>
+<tbody id="appointmentList"></tbody></table>
+</div>
+</div>
+<script>
+function bookAppointment(e){
+e.preventDefault();
+let name=document.getElementById("name").value;
+let service=document.getElementById("service").value;
+let stylist=document.getElementById("stylist").value;
+let date=document.getElementById("date").value;
+let time=document.getElementById("time").value;
+let row=document.createElement("tr");
+row.innerHTML=`<td>${name}</td><td>${service}</td><td>${stylist}</td><td>${date}</td><td>${time}</td><td><button onclick="this.closest('tr').remove()">Cancel</button></td>`;
+document.getElementById("appointmentList").appendChild(row);
+alert("Appointment booked successfully!");
+e.target.reset();
+}
+</script>
+</body>
+</html>
