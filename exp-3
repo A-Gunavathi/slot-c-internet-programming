@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Bus Ticket Booking</title>
+<style>
+body{font-family:Arial;background:#eef5f4;margin:0;color:#263b3b}
+header{background:#176b64;color:white;padding:25px;text-align:center}
+nav{text-align:center;background:white;padding:15px}
+nav a{margin:15px;color:#176b64;text-decoration:none;font-weight:bold}
+.container{max-width:950px;margin:25px auto;padding:15px}
+.card{background:white;padding:20px;margin:15px 0;border-radius:10px}
+input,select,button{padding:10px;margin:8px;border:1px solid #ccc;border-radius:5px}
+button{background:#176b64;color:white;cursor:pointer}
+table{width:100%;border-collapse:collapse}
+td,th{padding:12px;border-bottom:1px solid #ddd;text-align:left}
+</style>
+</head>
+<body>
+<header><h1>GoBus – Online Bus Booking</h1>
+<p>Search buses and reserve your seats</p></header>
+<nav><a href="#home">Home</a><a href="#routes">Routes</a>
+<a href="#booking">Book Ticket</a><a href="#tickets">My Tickets</a></nav>
+<div class="container" id="home">
+<div class="card"><h2>Welcome to GoBus</h2>
+<p>Book bus tickets easily by selecting your route and journey date.</p></div>
+<div class="card" id="routes">
+<h2>Popular Routes</h2>
+<table>
+<tr><th>From</th><th>To</th><th>Bus Type</th></tr>
+<tr><td>Chennai</td><td>Bengaluru</td><td>AC Sleeper</td></tr>
+<tr><td>Chennai</td><td>Coimbatore</td><td>Volvo</td></tr>
+<tr><td>Madurai</td><td>Chennai</td><td>Non-AC Seater</td></tr>
+<tr><td>Bengaluru</td><td>Hyderabad</td><td>Semi Sleeper</td></tr>
+</table>
+</div>
+<div class="card" id="booking">
+<h2>Book Your Ticket</h2>
+<form onsubmit="bookTicket(event)">
+<input id="passenger" placeholder="Passenger Name" required><br>
+<input id="phone" placeholder="Phone Number" required><br>
+<label>From</label><select id="from"><option>Chennai</option><option>Madurai</option><option>Bengaluru</option></select><br>
+<label>To</label><select id="to"><option>Bengaluru</option><option>Coimbatore</option><option>Chennai</option><option>Hyderabad</option></select><br>
+<label>Journey Date</label><input type="date" id="journey" required><br>
+<select id="type"><option>AC Sleeper</option><option>Non-AC Seater</option><option>Volvo</option></select><br>
+<input type="number" id="seats" min="1" max="6" placeholder="Number of Seats" required><br>
+<button type="submit">Book Ticket</button>
+</form>
+</div>
+<div class="card" id="tickets">
+<h2>Ticket Details</h2>
+<table><thead><tr><th>Passenger</th><th>Route</th><th>Date</th><th>Seats</th><th>Action</th></tr></thead>
+<tbody id="ticketList"></tbody></table>
+</div>
+</div>
+<script>
+function bookTicket(e){
+e.preventDefault();
+let name=document.getElementById("passenger").value;
+let from=document.getElementById("from").value;
+let to=document.getElementById("to").value;
+let date=document.getElementById("journey").value;
+let seats=document.getElementById("seats").value;
+if(from===to){alert("Select different starting and destination cities");return;}
+let row=document.createElement("tr");
+row.innerHTML=`<td>${name}</td><td>${from} to ${to}</td><td>${date}</td><td>${seats}</td><td><button onclick="this.closest('tr').remove()">Cancel</button></td>`;
+document.getElementById("ticketList").appendChild(row);
+alert("Ticket booked successfully!");
+e.target.reset();
+}
+</script>
+</body>
+</html>
