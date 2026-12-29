@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>TechSavvy Gadget Store</title>
+<style>
+body{font-family:Arial;background:#f1f3f8;margin:0;color:#26344a}
+header{background:#202d50;color:white;text-align:center;padding:25px}
+nav{text-align:center;background:white;padding:15px}
+nav a{margin:15px;color:#202d50;text-decoration:none}
+.container{max-width:1000px;margin:25px auto;padding:15px}
+.card{background:white;padding:20px;margin:15px 0;border-radius:10px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}
+.item{background:#f4f6fb;padding:18px;text-align:center;border-radius:10px}
+input,select,button{padding:10px;margin:8px;border:1px solid #ccc;border-radius:5px}
+button{background:#344d91;color:white;cursor:pointer}
+table{width:100%;border-collapse:collapse}
+td,th{padding:12px;border-bottom:1px solid #ddd;text-align:left}
+</style>
+</head>
+<body>
+<header>
+<h1>TechSavvy Gadget Store</h1>
+<p>Discover the latest technology products</p>
+</header>
+<nav>
+<a href="#home">Home</a><a href="#products">Products</a>
+<a href="#cart">Shopping Cart</a><a href="#orders">My Orders</a>
+</nav>
+<div class="container" id="home">
+<div class="card">
+<h2>Welcome to TechSavvy</h2>
+<p>Shop smartphones, laptops, tablets and electronic accessories.</p>
+</div>
+<div class="card" id="products">
+<h2>Our Products</h2>
+<input id="search" placeholder="Search products..." onkeyup="searchProducts()">
+<select id="category" onchange="searchProducts()">
+<option value="all">All Categories</option>
+<option value="Mobiles">Mobiles</option>
+<option value="Laptops">Laptops</option>
+<option value="Tablets">Tablets</option>
+<option value="Accessories">Accessories</option>
+</select>
+<div class="products" id="productList"></div>
+</div>
+<div class="card" id="cart">
+<h2>Shopping Cart</h2>
+<table>
+<thead><tr><th>Product</th><th>Price</th><th>Action</th></tr></thead>
+<tbody id="cartList"></tbody>
+</table>
+<h3>Total: ₹<span id="total">0</span></h3>
+<button onclick="checkout()">Checkout</button>
+</div>
+<div class="card" id="orders">
+<h2>Order History</h2>
+<table>
+<thead><tr><th>Order ID</th><th>Items</th><th>Total</th><th>Status</th></tr></thead>
+<tbody id="orderList"></tbody>
+</table>
+</div>
+</div>
+<script>
+let products=[
+{name:"Smartphone X",category:"Mobiles",price:25000},
+{name:"UltraBook Laptop",category:"Laptops",price:55000},
+{name:"Tablet Pro",category:"Tablets",price:18000},
+{name:"Wireless Headphones",category:"Accessories",price:2500},
+{name:"Smart Watch",category:"Accessories",price:4000}
+];
+let cart=[];
+function displayProducts(list){
+document.getElementById("productList").innerHTML=list.map((p,i)=>`
+<div class="item">
+<h3>${p.name}</h3>
+<p>${p.category}</p>
+<h3>₹${p.price}</h3>
+<button onclick="addCart('${p.name}')">Add to Cart</button>
+</div>`).join("")||"No products found";
+}
+function searchProducts(){
+let q=document.getElementById("search").value.toLowerCase();
+let c=document.getElementById("category").value;
+displayProducts(products.filter(p=>p.name.toLowerCase().includes(q)&&(c==="all"||p.category===c)));
+}
+function addCart(name){
+let p=products.find(x=>x.name===name);
+cart.push(p);
+displayCart();
+}
+function displayCart(){
+document.getElementById("cartList").innerHTML=cart.map((p,i)=>`
+<tr><td>${p.name}</td><td>₹${p.price}</td>
+<td><button onclick="removeCart(${i})">Remove</button></td></tr>`).join("");
+document.getElementById("total").innerText=cart.reduce((sum,p)=>sum+p.price,0);
+}
+function removeCart(i){cart.splice(i,1);displayCart();}
+function checkout(){
+if(cart.length===0){alert("Your cart is empty");return;}
+let total=cart.reduce((sum,p)=>sum+p.price,0);
+let row=document.createElement("tr");
+row.innerHTML=`<td>${Date.now()}</td><td>${cart.length} Products</td><td>₹${total}</td><td>Order Placed</td>`;
+document.getElementById("orderList").appendChild(row);
+cart=[];
+displayCart();
+alert("Order placed successfully!");
+}
+displayProducts(products);
+</script>
+</body>
+</html>
